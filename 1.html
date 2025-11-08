@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const name = "Samuel";
+
+      const ChatInput = () => (
+        <>
+          <input
+            type="text"
+            placeholder="Enter Message for the sake of those unaware of what this box does"
+            size="30"
+          />
+          <button> SEND</button>
+        </>
+      );
+
+      const ChatMessage = ({ message, sender }) => {
+        return (
+          <div>
+            {sender === "robot" && <img src="" alt="sender Image" />}
+            {message}
+            {sender === "user" && <img src="" alt="sender Image" />}
+          </div>
+        );
+      };
+
+      const App = (
+        <>
+          <ChatInput />
+          <ChatMessage message="Hello" sender="user" />
+          <ChatMessage message="Hi" sender="robot" />
+          <ChatMessage message="How are you?" sender="user" />
+          <ChatMessage message="I am fine" sender="robot" />
+          <ChatMessage />
+        </>
+      );
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(App);
+    </script>
+  </body>
+</html>
